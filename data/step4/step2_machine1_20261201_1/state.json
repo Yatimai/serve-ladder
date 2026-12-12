@@ -1,0 +1,145 @@
+{
+ "block_levels": {
+  "0": {
+   "search": [
+    {
+     "holds": false,
+     "m": 5.66,
+     "name": "level_07_m5p66",
+     "traffic": "texts"
+    },
+    {
+     "holds": false,
+     "m": 4.76,
+     "name": "level_08_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_09_m7p92",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "1": {
+   "margin": [
+    {
+     "holds": false,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "2": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "3": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "4": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "5": {
+   "margin": [
+    {
+     "holds": false,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  }
+ },
+ "blocks_done": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "blocks_skipped": {
+  "10": "the exit door is closed: no run failed at Lp",
+  "6": "the exit door is closed: no run failed at Lp",
+  "7": "the exit door is closed: no run failed at Lp",
+  "8": "the exit door is closed: no run failed at Lp",
+  "9": "the exit door is closed: no run failed at Lp"
+ },
+ "containers": [
+  {
+   "cpu_fingerprint_s": 0.165,
+   "gpus": [
+    "0, GPU-f39fdc35-b4b7-922c-7644-4b7c7a37ce4d, NVIDIA B200, 00000000:73:00.0, 1965, 183359",
+    "1, GPU-05be8266-cf7f-3baf-780a-cd097d3e0dfc, NVIDIA B200, 00000000:F3:00.0, 1965, 183359"
+   ],
+   "inputs": {
+    "texts": {
+     "meta.json": "26f8be884a7797b6f0b324f15a822461"
+    }
+   }
+  }
+ ],
+ "door_open": false,
+ "end": true,
+ "margin_loads": {
+  "H": 5.66,
+  "L": 7.92,
+  "Lp": 9.42,
+  "Lpp": 11.2
+ },
+ "router_version": "0.1.17",
+ "run_id": "step2_machine1_20261201_1"
+}

@@ -1,0 +1,34 @@
+{
+ "levels": [
+  {
+   "C1": true,
+   "C2": true,
+   "name": "fingerprint_01_m4"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_02_m4p76"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_03_m4"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_04_m3p36"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_05_m2p83"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_06_m2p38"
+  }
+ ]
+}

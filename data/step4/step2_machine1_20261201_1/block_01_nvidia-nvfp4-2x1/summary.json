@@ -1,0 +1,86 @@
+{
+ "kind": "margin",
+ "setup": "nvidia-nvfp4-2x1",
+ "steps": {
+  "levels": [
+   {
+    "client_on_time": true,
+    "completed": 656,
+    "errors": 0,
+    "holds": null,
+    "kind": "warmup",
+    "lag_ms": {
+     "max": 2.24,
+     "p99": 1.95
+    },
+    "name": "warmup_01_m4",
+    "num_prompts": 656,
+    "over_tpot": 7,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "warmup",
+    "sec_multiplier": 4,
+    "seconds": 60,
+    "text_set": {
+     "file": "set_01.jsonl.gz",
+     "md5": "28eb5fdfa1bc07b535861d8474e6aa8d",
+     "place": 1
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4005,
+    "errors": 0,
+    "holds": false,
+    "kind": "long",
+    "lag_ms": {
+     "max": 3.74,
+     "p99": 1.93
+    },
+    "name": "level_02_m7p92",
+    "num_prompts": 4005,
+    "over_tpot": 27,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "margin",
+    "sec_multiplier": 7.92,
+    "seconds": 696,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 2.88,
+     "p99": 1.95
+    },
+    "name": "level_03_m9p42",
+    "num_prompts": 4000,
+    "over_tpot": 19,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "margin",
+    "sec_multiplier": 9.42,
+    "seconds": 827,
+    "text_set": {
+     "file": "set_03.jsonl.gz",
+     "md5": "3baa692707180518d569ab34664c098c",
+     "place": 3
+    },
+    "traffic": "texts"
+   }
+  ]
+ },
+ "vllm": [
+  "0.34.0"
+ ]
+}

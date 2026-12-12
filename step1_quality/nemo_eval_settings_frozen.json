@@ -1,0 +1,396 @@
+{
+ "name": "step1-nemo-eval",
+ "purpose": "Step 1: our serving setup (vLLM 0.34.0, one B200, the serving settings of steps 2 to 4 with the Mamba state's stochastic rounding) against NVIDIA's published scores for NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4, with NVIDIA's own tool and settings; verdict on MMLU-Pro and GPQA diamond, IFBench measured and published without a verdict",
+ "app_name": "serve-ladder-step1",
+ "copy_every_s": 300,
+ "stages": {
+  "stage0": {
+   "gpu": null,
+   "cpu": 8,
+   "memory_mib": 32768,
+   "timeout_s": 7200,
+   "gpus_expected": 0,
+   "gpu_name": null,
+   "limit_samples": 2,
+   "fake": {
+    "delay_s": 0.05,
+    "itl_ms": 10
+   },
+   "probe_s_seconds": 30,
+   "expected_request_settings": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "tokens": 131072,
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "skip_special_tokens": false
+   },
+   "resume_test": {
+    "limit_samples": 10,
+    "parallelism": {
+     "gpqa": 8,
+     "mmlu_pro": 1
+    },
+    "fake_delay_s": 1.0,
+    "stop_after_answers": 3,
+    "stop_wait_s": 1500
+   }
+  },
+  "dry_run": {
+   "gpu": "B200",
+   "cpu": 16,
+   "memory_mib": 131072,
+   "timeout_s": 9000,
+   "gpus_expected": 1,
+   "gpu_name": "B200",
+   "limit_samples": 5,
+   "max_new_tokens": 16384,
+   "probe_s_seconds": 300
+  },
+  "measure": {
+   "gpu": "B200",
+   "cpu": 16,
+   "memory_mib": 131072,
+   "timeout_s": 25200,
+   "gpus_expected": 1,
+   "gpu_name": "B200"
+  }
+ },
+ "model": {
+  "repo": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4",
+  "dir": "/models/super-nvidia-nvfp4-ff433f5493e2",
+  "revision": "ff433f5493e25d631c9f12b5d55c674229923d02",
+  "reasoning_parser_file": "super_v3_reasoning_parser.py",
+  "reasoning_parser_md5": "2e8edbe8823b9d789bb663a5658bfa0a"
+ },
+ "server": {
+  "port": 8001,
+  "served_model_name": "super",
+  "args": [
+   "--served-model-name",
+   "super",
+   "--port",
+   "8001",
+   "--kv-cache-dtype",
+   "fp8",
+   "--mamba-ssm-cache-dtype",
+   "float16",
+   "--enable-mamba-cache-stochastic-rounding",
+   "--mamba-cache-philox-rounds",
+   "5",
+   "--max-model-len",
+   "262144",
+   "--reasoning-parser-plugin",
+   "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+   "--reasoning-parser",
+   "super_v3",
+   "--max-num-seqs",
+   "512",
+   "--max-num-batched-tokens",
+   "16384",
+   "--enable-chunked-prefill"
+  ],
+  "env": {
+   "VLLM_HTTP_TIMEOUT_KEEP_ALIVE": "300"
+  },
+  "ready_s": 2400,
+  "expected_non_default_args": {
+   "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+   "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+   "port": 8001,
+   "served_model_name": [
+    "super"
+   ],
+   "kv_cache_dtype": "fp8",
+   "mamba_ssm_cache_dtype": "float16",
+   "enable_mamba_cache_stochastic_rounding": true,
+   "mamba_cache_philox_rounds": 5,
+   "max_model_len": 262144,
+   "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+   "reasoning_parser": "super_v3",
+   "max_num_seqs": 512,
+   "max_num_batched_tokens": 16384,
+   "enable_chunked_prefill": true
+  },
+  "five_questions_min_right": 3,
+  "kernels_expected": {
+   "moe": "FLASHINFER_TRTLLM",
+   "nvfp4_gemm": "FlashInferCuteDslNvFp4LinearKernel"
+  },
+  "cvt_rs_pattern": "cvt.rs.f16x2.f32",
+  "kv_cache_blocks_on_20_11": 5902
+ },
+ "tool": {
+  "image": "nvcr.io/nvidia/eval-factory/nemo-skills@sha256:0664737e7241b47403e95329a1c84a09d06a2f306dec2af5efb5af269de4f3da",
+  "image_list_digest": "sha256:ac1b048e13fe7f2a59751b528fc23f5f471452197ad9ae40b715a77cda0a9612",
+  "image_config_md5": "379642b031e8455193baa77068645479",
+  "nvidia_env": {
+   "PATH": "/opt/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+   "CORE_EVALS_GIT_HASH": "83a6bbd46e65be5bceb13b920aa2f90dd73ec155",
+   "VENV_DIR": "/opt/venv",
+   "HF_ALLOW_CODE_EVAL": "1"
+  },
+  "env_added": [
+   "HOME",
+   "HF_HOME",
+   "HF_HUB_OFFLINE",
+   "HF_DATASETS_OFFLINE",
+   "NEMO_EVALUATOR_TELEMETRY_LEVEL",
+   "ADAPTER_PORT",
+   "NEMO_EVALUATOR_LOG_DIR",
+   "NEMORUN_HOME",
+   "CUDA_VISIBLE_DEVICES"
+  ],
+  "dummy_key_name": "SERVE_LADDER_DUMMY_KEY",
+  "dummy_key_value": "not-a-key",
+  "versions_expected": {
+   "litellm": "1.81.13",
+   "nemo-evaluator": "0.2.3",
+   "nemo-skills": "0.7.0",
+   "datasets": "3.6.0",
+   "transformers": "4.50.3",
+   "openai": "2.26.0",
+   "numpy": "1.26.4",
+   "huggingface-hub": "0.36.2",
+   "nltk": "3.9.3",
+   "spacy": "3.8.11",
+   "en-core-web-sm": "3.8.0",
+   "langdetect": "1.0.9",
+   "filelock": "3.25.1",
+   "hydra-core": "1.3.2"
+  },
+  "file_md5": {
+   "/opt/metadata/nemo_skills/framework.yml": "31d2a943eb84877f2a9c703fd00f6bf9",
+   "/opt/venv/lib/python3.12/site-packages/core_evals/nemo_skills/framework.yml": "31d2a943eb84877f2a9c703fd00f6bf9",
+   "/opt/venv/lib/python3.12/site-packages/core_evals/nemo_skills/output.py": "0d06ad833a58636f41fb88f0020ac135",
+   "/opt/venv/lib/python3.12/site-packages/nemo_skills/dataset/ifbench/prepare.py": "2409469d70fcba3887e41a83a2f251d4",
+   "/opt/venv/lib/python3.12/site-packages/nemo_skills/dataset/mmlu-pro/prepare.py": "cc35c846d178e844506ab662dded8748",
+   "/opt/venv/lib/python3.12/site-packages/nemo_skills/dataset/gpqa/prepare.py": "296119ee4c1193a1da62344fd6b46125",
+   "/opt/venv/lib/python3.12/site-packages/nemo_skills/evaluation/evaluator/ifbench.py": "2b145417bfcfd7ed9f393487cb82612f",
+   "/opt/benchmarks/IFBench/data/IFBench_test.jsonl": "baabd2cf1993957211840163a899db56",
+   "/opt/benchmarks/IFBench/evaluation_lib.py": "116d1e12701b55bf57238418cfad968e",
+   "/opt/benchmarks/IFBench/run_eval.py": "e39958db104d0ef7fb5b0a13a77ff5b0",
+   "/nemo_run/code/cluster_configs/local.yaml": "f18bbe789939dc0e95efda95c476413f"
+  },
+  "launches": {
+   "mmlu_pro_seed1": {
+    "config": "nemo_configs/mmlu_pro_seed1.config_ef.yaml",
+    "md5": "6501762245d563cd767e931052b399a8",
+    "nvidia_config": "nvidia_launcher_0.2.6/nemo_skills.ns_mmlu_pro.config_ef.yaml",
+    "adapter_port": 3828,
+    "benchmark": "mmlu-pro",
+    "questions": 2000,
+    "seeds": [
+     1
+    ]
+   },
+   "mmlu_pro": {
+    "config": "nemo_configs/mmlu_pro.config_ef.yaml",
+    "md5": "dfd571a5f9375cc1289785f9880240aa",
+    "nvidia_config": "nvidia_launcher_0.2.6/nemo_skills.ns_mmlu_pro.config_ef.yaml",
+    "adapter_port": 3825,
+    "benchmark": "mmlu-pro",
+    "questions": 12032,
+    "seeds": [
+     0
+    ]
+   },
+   "gpqa": {
+    "config": "nemo_configs/gpqa.config_ef.yaml",
+    "md5": "9445e50182259f6a12e844c38040b5d9",
+    "nvidia_config": "nvidia_launcher_0.2.6/nemo_skills.ns_gpqa.config_ef.yaml",
+    "adapter_port": 3826,
+    "benchmark": "gpqa",
+    "questions": 198,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   },
+   "ifbench": {
+    "config": "nemo_configs/ifbench.config_ef.yaml",
+    "md5": "f75314dc7a54f64e478bf69894c1598c",
+    "nvidia_config": "nvidia_launcher_0.2.6/ns_ifbench.config_ef.yaml",
+    "adapter_port": 3827,
+    "benchmark": "ifbench",
+    "questions": 294,
+    "seeds": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ]
+   }
+  },
+  "prepare_gate_timeout_s": 900
+ },
+ "datasets": {
+  "cache_volume_dir": "/results/step1_data/hf_home",
+  "gpqa": {
+   "dir": "datasets/Idavidrein___gpqa",
+   "revision": "83022cefff930aea54f654c0b282e74b9eeda5c6",
+   "rows": {
+    "diamond": 198,
+    "main": 448,
+    "extended": 546
+   },
+   "md5": {
+    "datasets/Idavidrein___gpqa/gpqa_diamond/0.0.0/83022cefff930aea54f654c0b282e74b9eeda5c6/dataset_info.json": "b4ad5fc284a11234bfb170e10aaed931",
+    "datasets/Idavidrein___gpqa/gpqa_diamond/0.0.0/83022cefff930aea54f654c0b282e74b9eeda5c6/gpqa-train.arrow": "3d129eeb87711106037f7b8df190c0fa",
+    "datasets/Idavidrein___gpqa/gpqa_extended/0.0.0/83022cefff930aea54f654c0b282e74b9eeda5c6/dataset_info.json": "6c08a6d172768af83d2c94aa35230b23",
+    "datasets/Idavidrein___gpqa/gpqa_extended/0.0.0/83022cefff930aea54f654c0b282e74b9eeda5c6/gpqa-train.arrow": "42ccac80b29bb40cf7ea37b30e7c27c4",
+    "datasets/Idavidrein___gpqa/gpqa_main/0.0.0/83022cefff930aea54f654c0b282e74b9eeda5c6/dataset_info.json": "e31812007b2ab95192264ebde0a2dd63",
+    "datasets/Idavidrein___gpqa/gpqa_main/0.0.0/83022cefff930aea54f654c0b282e74b9eeda5c6/gpqa-train.arrow": "5b1e105de3f04103e26038ef479e2bd5"
+   }
+  },
+  "mmlu_pro": {
+   "dir": "datasets/TIGER-Lab___mmlu-pro",
+   "repo": "TIGER-Lab/MMLU-Pro",
+   "revision": "b189ec765aa7ed75c8acfea42df31fdae71f97be",
+   "rows": {
+    "test": 12032
+   },
+   "md5": {
+    "datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be/dataset_info.json": "bd81a7716db4ee800b15c48a1ef30523",
+    "datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be/mmlu-pro-test.arrow": "667e57a9aa916c6e0b883c6a33b8ed89",
+    "datasets/TIGER-Lab___mmlu-pro/default/0.0.0/b189ec765aa7ed75c8acfea42df31fdae71f97be/mmlu-pro-validation.arrow": "1adf72d32a86fb48a07f8f44efbd6d30"
+   },
+   "md5_note": "written by stage 0 (summary.json, steps.datasets.mmlu_pro.md5), then frozen here before the dry run"
+  },
+  "ifbench": {
+   "file": "/opt/benchmarks/IFBench/data/IFBench_test.jsonl",
+   "md5": "baabd2cf1993957211840163a899db56",
+   "rows": 294
+  },
+  "prepared": {
+   "mmlu-pro/test.jsonl": {
+    "lines": 12032,
+    "md5": "f00161acbc3d5cb909c8454b853c595c"
+   },
+   "gpqa/diamond.jsonl": {
+    "lines": 198,
+    "md5": "c03b548b853304b3adf0795ab1e85c9d"
+   },
+   "ifbench/test.jsonl": {
+    "lines": 294,
+    "md5": "22442051c7866a35f77330bbf043d407"
+   }
+  },
+  "prepared_note": "md5 written by stage 0 (summary.json, steps.prepare.prepared), then frozen here before the dry run"
+ },
+ "seed1": {
+  "draw_seed": 20261127,
+  "questions": 2000,
+  "seed": 1,
+  "input_file": "/root/m1/mmlu_pro_seed1_2000.jsonl"
+ },
+ "probe_s": {
+  "concurrency": 512,
+  "max_tokens": 16000,
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "enable_thinking": true,
+  "draw_seed": 20261121,
+  "questions": 4000,
+  "empty_timeout_s": 180,
+  "reference_21_11_finished_tokens_per_s": 5800
+ },
+ "rule": {
+  "nvidia": {
+   "mmlu_pro": 83.33,
+   "gpqa": 79.42,
+   "ifbench": 73.3
+  },
+  "judged": [
+   "mmlu_pro",
+   "gpqa"
+  ],
+  "standard_errors": 2,
+  "net_loss_factor": 2,
+  "ifbench_guard_stop_factor": 2,
+  "agreement_points": 0.001,
+  "finish_reasons_ok": [
+   "stop",
+   "length"
+  ],
+  "error_log_patterns": [
+   "BadRequestError after",
+   "returning empty response"
+  ],
+  "retry_log_patterns": [
+   "Retrying request to",
+   "retrying"
+  ],
+  "grader_exception_patterns": [
+   "check_following failed"
+  ],
+  "tool_keys": {
+   "mmlu_pro": [
+    "mmlu-pro",
+    "pass@1",
+    "symbolic_correct"
+   ],
+   "gpqa": [
+    "gpqa",
+    "pass@1[avg-of-8]",
+    "symbolic_correct"
+   ],
+   "ifbench_strict": [
+    "ifbench",
+    "pass@1[avg-of-8]",
+    "prompt_strict_accuracy"
+   ],
+   "ifbench_loose": [
+    "ifbench",
+    "pass@1[avg-of-8]",
+    "prompt_loose_accuracy"
+   ]
+  }
+ },
+ "phrases": {
+  "status": "frozen on 28/11 at 11:11, before the measure; checked against the dry run m1-dry_20261128_1 (one B200, vLLM 0.34.0, no option difference), so they stay frozen",
+  "frozen_by_author": true,
+  "main": "With NVIDIA's own evaluation tool and settings (NeMo Evaluator, nemo-skills container 26.03), our serving setup (vLLM 0.34.0 on one B200) reproduces NVIDIA's published scores for NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4 on {k} of 2 benchmarks (MMLU-Pro, GPQA Diamond without tools). A score counts as reproduced when it lies within two standard errors of its difference from NVIDIA's score, sampling noise counted on both sides. IFBench, measured in the same run, is reported below without a verdict.",
+  "names": {
+   "mmlu_pro": "MMLU-Pro",
+   "gpqa": "GPQA Diamond"
+  },
+  "judged_line": "{benchmark}: NVIDIA {nvidia}, ours {ours} ({e_text}), difference {d}, allowed ±{allowed}: {result}.",
+  "e_text": "standard error {e}",
+  "mmlu_pro_e_note": ", estimated from a second sample on 2,000 random questions",
+  "gpqa_e_note": "; the evaluation tool's own estimate, from the spread of its 8 runs: {e_tool}",
+  "not_reproduced_choices": [
+   "Not reproduced within the rule; the logs show no setting for this benchmark differing from our plan.",
+   "Not reproduced within the rule after one rerun that corrected {setting}."
+  ],
+  "ifbench_line": "IFBench gets no verdict: NVIDIA's card gives 73.30 for \"IFBench (prompt)\" without saying whether this is the strict or the loose prompt-level score. Ours: strict {strict} (standard error {e_strict}), loose {loose} (standard error {e_loose}).",
+  "ifbench_observation_strict": "Observation, not a verdict: our strict score lies within {width} points of NVIDIA's 73.30 (two standard errors of the difference, the width used for the two judged benchmarks) and our loose score does not. This fits NVIDIA reporting the strict score; it would also fit the loose score if our setup scored about {gap} points above NVIDIA's on IFBench alone. We cannot tell which, so this is not counted as a reproduction.",
+  "ifbench_observation_loose": "Observation, not a verdict: our loose score lies within {width} points of NVIDIA's 73.30 (two standard errors of the difference, the width used for the two judged benchmarks) and our strict score does not. This fits NVIDIA reporting the loose score; it would also fit the strict score if our setup scored about {gap} points below NVIDIA's on IFBench alone, which our two judged benchmarks would not show. We cannot tell which, so this is not counted as a reproduction.",
+  "ifbench_guard": "IFBench: both our scores lie below NVIDIA's 73.30 by more than two standard errors of the difference (strict by {d_strict} points, loose by {d_loose}), so our setup scores below NVIDIA's figure whichever of the two scores NVIDIA reports.",
+  "ifbench_after_search": "We searched the logs as for a judged benchmark; no setting for IFBench differing from our plan was found.",
+  "rerun": {
+   "judged_line_after": "{benchmark} was measured again once, after correcting {setting}.",
+   "main_end_if_rerun": "IFBench is reported below without a verdict.",
+   "ifbench_line_after": "These IFBench scores come from a second run, made once after correcting {setting}; in the first run, both our scores lay below NVIDIA's 73.30 by more than two standard errors of the difference.",
+   "scope_together": "the three benchmarks together",
+   "scope_together_after_rerun": "the three benchmarks together, then {benchmarks} in a second run"
+  },
+  "livecodebench": "We left out LiveCodeBench, also on NVIDIA's card: it grades the generated programs under a time limit, so its score also depends on the speed of the machine that runs them, and a gap would not tell our serving from our grading machine; it would also have made up about half of the tokens to generate. We thereby lose our only coding benchmark and our longest answers.",
+  "scope": "NVIDIA's public evaluation config targets NVIDIA's hosted endpoint; for self-hosting this NVFP4 it suggests vLLM 0.15.1 on four GPUs, with stochastic-rounding variables that public vLLM 0.15.1 does not read. NVIDIA does not say which setup produced the model card's scores. The config sends one request at a time per repeat (eight at once for the 8-repeat benchmarks, one for MMLU-Pro), one benchmark after another. We serve on one B200 with vLLM 0.34.0, prefix caching and chunked prefill on, about {n} requests running at once on average (server counters), the three benchmarks together. MMLU-Pro has one answer per question, the two others eight. IFBench uses the 294-prompt file of commit c6767a19, the one in NVIDIA's container (the benchmark has 300 prompts since April 2026)."
+ },
+ "frozen_from": {
+  "stage0_run_id": "m1-stage0_20261128_2",
+  "summary_md5": "7f43e2a493e09e86dabacdd50f5d8d7c"
+ }
+}

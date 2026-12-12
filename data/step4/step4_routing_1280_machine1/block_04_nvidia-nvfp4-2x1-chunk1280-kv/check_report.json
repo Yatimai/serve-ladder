@@ -1,0 +1,24 @@
+{
+ "levels": [
+  {
+   "C1": true,
+   "C2": true,
+   "name": "warmup_01_m4"
+  },
+  {
+   "C1": false,
+   "C2": true,
+   "name": "level_02_m2p38"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_03_m2p38"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_04_m2p83"
+  }
+ ]
+}

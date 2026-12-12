@@ -1,0 +1,126 @@
+config:
+  output_dir: /root/m1/out/mmlu_pro_seed1
+  params:
+    extra:
+      args: ++prompt_config=eval/aai/mcq-10choices-boxed ++input_file=/root/m1/mmlu_pro_seed1_2000.jsonl
+        ++inference.random_seed=1
+      num_repeats: 1
+      tokenizer: NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+      tokenizer_backend: huggingface
+    max_new_tokens: 131072
+    max_retries: 10
+    parallelism: 56
+    request_timeout: 3600
+    temperature: 1.0
+    top_p: 0.95
+  type: ns_mmlu_pro
+metadata:
+  launcher_command: nemo-evaluator-launcher run --config /tmp/work/dryrun/local_nemotron-3-super-120b-a12b.yaml
+    --dry-run -t nemo_skills.ns_mmlu_pro -t nemo_skills.ns_gpqa -t ns_ifbench -t ns_livecodebench_v5
+    -t ns_livecodebench --config-output /tmp/work/dryrun/run_configs
+  launcher_resolved_config:
+    deployment:
+      type: none
+    evaluation:
+      env_vars:
+        GEMINI_API_KEY: host:GEMINI_API_KEY
+        HF_HOME: host:HF_HOME
+        HF_TOKEN: host:HF_TOKEN
+        JUDGE_API_KEY: host:JUDGE_API_KEY
+        QWEN_API_KEY: host:QWEN_API_KEY
+      nemo_evaluator_config:
+        config:
+          params:
+            extra:
+              tokenizer: NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+              tokenizer_backend: huggingface
+            max_new_tokens: 131072
+            max_retries: 10
+            parallelism: 1
+            request_timeout: 3600
+            temperature: 1.0
+            top_p: 0.95
+        target:
+          api_endpoint:
+            adapter_config:
+              log_failed_requests: true
+              max_logged_requests: 10
+              max_logged_responses: 10
+              params_to_add:
+                chat_template_kwargs:
+                  enable_thinking: true
+                skip_special_tokens: false
+              tracking_requests_stats: true
+              use_caching: true
+              use_request_logging: true
+              use_response_logging: true
+      tasks:
+      - name: nemo_skills.ns_gpqa
+        nemo_evaluator_config:
+          config:
+            params:
+              extra:
+                args: ++prompt_config=eval/aai/mcq-4choices
+                num_repeats: 8
+      - name: nemo_skills.ns_mmlu_pro
+        nemo_evaluator_config:
+          config:
+            params:
+              extra:
+                args: ++prompt_config=eval/aai/mcq-10choices-boxed
+                num_repeats: 1
+      - name: ns_livecodebench_v5
+        nemo_evaluator_config:
+          config:
+            params:
+              extra:
+                dataset_split: test_v5_2407_2412
+                num_repeats: 8
+      - name: ns_livecodebench
+        nemo_evaluator_config:
+          config:
+            params:
+              extra:
+                dataset_split: test_v6_2408_2505
+                num_repeats: 8
+      - name: ns_ifbench
+        nemo_evaluator_config:
+          config:
+            params:
+              extra:
+                num_repeats: 8
+    execution:
+      endpoint_readiness_timeout: 600
+      extra_docker_args: ''
+      mode: sequential
+      mounts:
+        evaluation:
+          ./hf_cache: /root/.cache/huggingface
+      output_dir: ./results_nvidia_nemotron_3_super_120b_a12b
+      type: local
+    target:
+      api_endpoint:
+        api_key_name: NGC_API_KEY
+        model_id: nvidia/nemotron-3-super-120b-a12b
+        url: https://integrate.api.nvidia.com/v1/chat/completions
+    user_config_path: /tmp/work/dryrun/local_nemotron-3-super-120b-a12b.yaml
+  versioning:
+    nemo_evaluator_launcher: 0.2.6
+target:
+  api_endpoint:
+    adapter_config:
+      log_failed_requests: true
+      max_logged_requests: 10
+      max_logged_responses: 10
+      params_to_add:
+        chat_template_kwargs:
+          enable_thinking: true
+        skip_special_tokens: false
+      tracking_requests_stats: true
+      use_caching: true
+      use_request_logging: true
+      use_response_logging: true
+    api_key_name: SERVE_LADDER_DUMMY_KEY
+    model_id: super
+    type: chat
+    url: http://127.0.0.1:8001/v1/chat/completions

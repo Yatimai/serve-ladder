@@ -1,0 +1,507 @@
+{
+ "blocks": [
+  {
+   "folder": "margin_1_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "margin",
+   "levels": [
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_02_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_02_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_02.jsonl.gz",
+      "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+      "place": 2
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 9.42 --num-prompts 4000 --result-filename level_03_m9p42.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_03_m9p42",
+     "num_prompts": 4000,
+     "sec_multiplier": 9.42,
+     "seconds": 827,
+     "text_set": {
+      "file": "set_03.jsonl.gz",
+      "md5": "3baa692707180518d569ab34664c098c",
+      "place": 3
+     },
+     "traffic": "texts"
+    }
+   ],
+   "ran": true,
+   "router": {
+    "address": "127.0.0.1:8000",
+    "policy": "PowerOfTwo",
+    "workers": [
+     "http://127.0.0.1:8001",
+     "http://127.0.0.1:8002"
+    ]
+   },
+   "servers": [
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8001,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    },
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8002,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "margin_2_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "margin",
+   "levels": [
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_02_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_02_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_02.jsonl.gz",
+      "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+      "place": 2
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 9.42 --num-prompts 4000 --result-filename level_03_m9p42.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_03_m9p42",
+     "num_prompts": 4000,
+     "sec_multiplier": 9.42,
+     "seconds": 827,
+     "text_set": {
+      "file": "set_03.jsonl.gz",
+      "md5": "3baa692707180518d569ab34664c098c",
+      "place": 3
+     },
+     "traffic": "texts"
+    }
+   ],
+   "ran": true,
+   "router": {
+    "address": "127.0.0.1:8000",
+    "policy": "PowerOfTwo",
+    "workers": [
+     "http://127.0.0.1:8001",
+     "http://127.0.0.1:8002"
+    ]
+   },
+   "servers": [
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8001,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    },
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8002,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "margin_3_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "margin",
+   "levels": [
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_02_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_02_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_02.jsonl.gz",
+      "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+      "place": 2
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 9.42 --num-prompts 4000 --result-filename level_03_m9p42.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_03_m9p42",
+     "num_prompts": 4000,
+     "sec_multiplier": 9.42,
+     "seconds": 827,
+     "text_set": {
+      "file": "set_03.jsonl.gz",
+      "md5": "3baa692707180518d569ab34664c098c",
+      "place": 3
+     },
+     "traffic": "texts"
+    }
+   ],
+   "ran": true,
+   "router": {
+    "address": "127.0.0.1:8000",
+    "policy": "PowerOfTwo",
+    "workers": [
+     "http://127.0.0.1:8001",
+     "http://127.0.0.1:8002"
+    ]
+   },
+   "servers": [
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8001,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    },
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8002,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "margin_4_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "margin",
+   "levels": [
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_02_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_02_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_02.jsonl.gz",
+      "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+      "place": 2
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 9.42 --num-prompts 4000 --result-filename level_03_m9p42.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_03_m9p42",
+     "num_prompts": 4000,
+     "sec_multiplier": 9.42,
+     "seconds": 827,
+     "text_set": {
+      "file": "set_03.jsonl.gz",
+      "md5": "3baa692707180518d569ab34664c098c",
+      "place": 3
+     },
+     "traffic": "texts"
+    }
+   ],
+   "ran": true,
+   "router": {
+    "address": "127.0.0.1:8000",
+    "policy": "PowerOfTwo",
+    "workers": [
+     "http://127.0.0.1:8001",
+     "http://127.0.0.1:8002"
+    ]
+   },
+   "servers": [
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8001,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    },
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8002,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "margin_5_nvidia-nvfp4-2x1",
+   "gap": true,
+   "kind": "margin",
+   "levels": [
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_02_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_02_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_02.jsonl.gz",
+      "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+      "place": 2
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 9.42 --num-prompts 4000 --result-filename level_03_m9p42.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_03_m9p42",
+     "num_prompts": 4000,
+     "sec_multiplier": 9.42,
+     "seconds": 827,
+     "text_set": {
+      "file": "set_03.jsonl.gz",
+      "md5": "3baa692707180518d569ab34664c098c",
+      "place": 3
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_04_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_04_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": null,
+     "traffic": "random"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_05_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_05_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_05.jsonl.gz",
+      "md5": "fd995a46720d91a3bc9c2358be2c10d2",
+      "place": 5
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_06_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_06_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": {
+      "file": "set_06.jsonl.gz",
+      "md5": "6ec9b22d99ac6805d3b223ef7f36afda",
+      "place": 6
+     },
+     "traffic": "texts"
+    },
+    {
+     "command": "{python} -c import gc, sys; gc.disable(); sys.path.insert(0, '/opt/serve-ladder'); import hybrid_trace; hybrid_trace.install(); sys.argv = ['vllm'] + sys.argv[1:]; from vllm.entrypoints.cli.main import main; main() bench serve --backend openai --base-url http://127.0.0.1:8000 --endpoint /v1/completions --model super --tokenizer /models/super-nvidia-nvfp4-ff433f5493e2 --ignore-eos --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 50,90,99 --goodput ttft:450 tpot:40 --save-result --save-detailed --result-dir {block} --num-warmups 0 --dataset-name timed_trace --dataset-path /models/traces/azure_conv_2024_from_median_chunk.jsonl --timed-trace-chunk-hash-size 16 --timed-trace-sec-multiplier 7.92 --num-prompts 4005 --result-filename level_07_m7p92.json",
+     "holds": true,
+     "kind": "long",
+     "name": "level_07_m7p92",
+     "num_prompts": 4005,
+     "sec_multiplier": 7.92,
+     "seconds": 696,
+     "text_set": null,
+     "traffic": "random"
+    }
+   ],
+   "ran": true,
+   "router": {
+    "address": "127.0.0.1:8000",
+    "policy": "PowerOfTwo",
+    "workers": [
+     "http://127.0.0.1:8001",
+     "http://127.0.0.1:8002"
+    ]
+   },
+   "servers": [
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8001,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    },
+    {
+     "enable_chunked_prefill": true,
+     "enable_mamba_cache_stochastic_rounding": true,
+     "kv_cache_dtype": "fp8",
+     "mamba_cache_philox_rounds": 5,
+     "mamba_ssm_cache_dtype": "float16",
+     "max_model_len": 10240,
+     "max_num_batched_tokens": 16384,
+     "max_num_seqs": 512,
+     "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+     "port": 8002,
+     "reasoning_parser": "super_v3",
+     "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+     "served_model_name": [
+      "super"
+     ]
+    }
+   ]
+  },
+  {
+   "folder": "exit_1_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "exit",
+   "ran": false
+  },
+  {
+   "folder": "exit_2_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "exit",
+   "ran": false
+  },
+  {
+   "folder": "exit_3_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "exit",
+   "ran": false
+  },
+  {
+   "folder": "exit_4_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "exit",
+   "ran": false
+  },
+  {
+   "folder": "exit_5_nvidia-nvfp4-2x1",
+   "gap": false,
+   "kind": "exit",
+   "ran": false
+  }
+ ],
+ "run_id": "step2_machine2_20261202_1"
+}

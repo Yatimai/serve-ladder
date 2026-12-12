@@ -1,0 +1,59 @@
+{
+ "kind": "margin",
+ "setup": "nvidia-nvfp4-2x1-tail",
+ "steps": {
+  "levels": [
+   {
+    "client_on_time": true,
+    "completed": 4005,
+    "errors": 0,
+    "holds": true,
+    "kind": "long",
+    "name": "level_02_m7p92",
+    "num_prompts": 4005,
+    "over_tpot": 18,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "margin",
+    "sec_multiplier": 7.92,
+    "seconds": 696,
+    "t0": 1796461763.8503468,
+    "t1": 1796462479.871982,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "holds": true,
+    "kind": "long",
+    "name": "level_03_m9p42",
+    "num_prompts": 4000,
+    "over_tpot": 20,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "margin",
+    "sec_multiplier": 9.42,
+    "seconds": 827,
+    "t0": 1796462501.3466775,
+    "t1": 1796463348.5411818,
+    "text_set": {
+     "file": "set_03.jsonl.gz",
+     "md5": "3baa692707180518d569ab34664c098c",
+     "place": 3
+    },
+    "traffic": "texts"
+   }
+  ]
+ },
+ "tail": {
+  "versions": {
+   "vllm": "0.34.0"
+  }
+ }
+}

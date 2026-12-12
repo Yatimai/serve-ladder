@@ -1,0 +1,186 @@
+{
+ "kind": "margin",
+ "setup": "nvidia-nvfp4-2x1-chunk1280-kv",
+ "steps": {
+  "levels": [
+   {
+    "client_on_time": true,
+    "completed": 656,
+    "errors": 0,
+    "holds": null,
+    "kind": "warmup",
+    "lag_ms": {
+     "max": 46.28,
+     "p99": 2.29
+    },
+    "name": "warmup_01_m4",
+    "num_prompts": 656,
+    "over_tpot": 1,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "warmup",
+    "sec_multiplier": 4,
+    "seconds": 60,
+    "text_set": {
+     "file": "set_01.jsonl.gz",
+     "md5": "28eb5fdfa1bc07b535861d8474e6aa8d",
+     "place": 1
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": false,
+    "completed": 4000,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 177.58789700019406,
+     "E": 0,
+     "F_ms": 112.7177789997873,
+     "verdict": null
+    },
+    "holds": null,
+    "kind": "long",
+    "lag_ms": {
+     "max": 112.72,
+     "p99": 2.81
+    },
+    "name": "level_02_m2p38",
+    "num_prompts": 4000,
+    "over_tpot": 4,
+    "over_ttft": 21,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4004,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4000
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 2024,
+       "input_tokens": 3609992,
+       "new_prefill_tokens": 3609992
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 1980,
+       "input_tokens": 3665210,
+       "new_prefill_tokens": 3665210
+      }
+     }
+    },
+    "sec_multiplier": 2.38,
+    "seconds": 209,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 160.37216799941234,
+     "E": 0,
+     "F_ms": 56.84698199996063,
+     "verdict": null
+    },
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 56.85,
+     "p99": 2.37
+    },
+    "name": "level_03_m2p38",
+    "num_prompts": 4000,
+    "over_tpot": 6,
+    "over_ttft": 17,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4004,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4000
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 1977,
+       "input_tokens": 3702034,
+       "new_prefill_tokens": 3702034
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 2027,
+       "input_tokens": 3573168,
+       "new_prefill_tokens": 3573168
+      }
+     }
+    },
+    "sec_multiplier": 2.38,
+    "seconds": 209,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4008,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 151.2793359997886,
+     "E": 0,
+     "F_ms": 10.428704000034372,
+     "verdict": null
+    },
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 10.43,
+     "p99": 2.44
+    },
+    "name": "level_04_m2p83",
+    "num_prompts": 4008,
+    "over_tpot": 1,
+    "over_ttft": 5,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4012,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4008
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 1991,
+       "input_tokens": 3659999,
+       "new_prefill_tokens": 3659999
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 2021,
+       "input_tokens": 3630111,
+       "new_prefill_tokens": 3630111
+      }
+     }
+    },
+    "sec_multiplier": 2.83,
+    "seconds": 249,
+    "text_set": {
+     "file": "set_03.jsonl.gz",
+     "md5": "3baa692707180518d569ab34664c098c",
+     "place": 3
+    },
+    "traffic": "texts"
+   }
+  ]
+ },
+ "vllm": [
+  "0.34.0"
+ ]
+}

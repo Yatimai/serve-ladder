@@ -1,0 +1,70 @@
+{
+ "block": "search 1",
+ "levels": [
+  {
+   "C1": true,
+   "C2": true,
+   "client_on_time": true,
+   "errors": 0,
+   "kind": "long",
+   "name": "level_07_m5p66",
+   "num_prompts": 4000,
+   "rc": 0,
+   "role": "search",
+   "sec_multiplier": 5.66,
+   "seconds": 497,
+   "text_set": {
+    "file": "set_07.jsonl.gz",
+    "md5": "f77160354f81c125c892eef6679fdb61",
+    "place": 7
+   },
+   "traffic": "texts"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "client_on_time": true,
+   "errors": 0,
+   "kind": "long",
+   "name": "level_08_m4p76",
+   "num_prompts": 4000,
+   "rc": 0,
+   "role": "search",
+   "sec_multiplier": 4.76,
+   "seconds": 418,
+   "text_set": {
+    "file": "set_08.jsonl.gz",
+    "md5": "e67cc83cc3bc71f88bcfe9e0368fb065",
+    "place": 8
+   },
+   "traffic": "texts"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "client_on_time": true,
+   "errors": 0,
+   "kind": "long",
+   "name": "level_09_m7p92",
+   "num_prompts": 4005,
+   "rc": 0,
+   "role": "search",
+   "sec_multiplier": 7.92,
+   "seconds": 696,
+   "text_set": {
+    "file": "set_09.jsonl.gz",
+    "md5": "a3c939b2a2bcd3a8c21c098e379bc7b2",
+    "place": 9
+   },
+   "traffic": "texts"
+  }
+ ],
+ "setup": "nvidia-nvfp4-2x1",
+ "step_budgets": [
+  16384,
+  16384
+ ],
+ "vllm": [
+  "0.34.0"
+ ]
+}

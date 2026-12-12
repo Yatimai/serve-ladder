@@ -1,0 +1,214 @@
+{
+ "block_levels": {
+  "0": {
+   "search": [
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 6.7,
+     "name": "level_03_m6p7",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 5.66,
+     "name": "level_04_m5p66",
+     "traffic": "texts"
+    },
+    {
+     "holds": null,
+     "m": 4.76,
+     "name": "level_05_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_06_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": false,
+     "m": 4.0,
+     "name": "level_07_m4",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "1": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_02_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 5.66,
+     "name": "level_03_m5p66",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "11": {
+   "inquiry": [
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "2": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_02_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 5.66,
+     "name": "level_03_m5p66",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "3": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_02_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 5.66,
+     "name": "level_03_m5p66",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "4": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_02_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 5.66,
+     "name": "level_03_m5p66",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "5": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_02_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 5.66,
+     "name": "level_03_m5p66",
+     "traffic": "texts"
+    }
+   ]
+  }
+ },
+ "blocks_done": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  11
+ ],
+ "blocks_skipped": {
+  "10": "the exit door is closed: no run failed at Lp",
+  "6": "the exit door is closed: no run failed at Lp",
+  "7": "the exit door is closed: no run failed at Lp",
+  "8": "the exit door is closed: no run failed at Lp",
+  "9": "the exit door is closed: no run failed at Lp"
+ },
+ "containers": [
+  {
+   "cpu_fingerprint_s": 0.158,
+   "gpus": [
+    "0, GPU-f00d3613-7028-30a3-a8b4-5368a8214655, NVIDIA B200, 00000000:64:00.0, 1965, 183359",
+    "1, GPU-cff0a5c9-eec9-34db-4894-2c6beb1354f7, NVIDIA B200, 00000000:94:00.0, 1965, 183359"
+   ],
+   "inputs": {
+    "texts": {
+     "meta.json": "26f8be884a7797b6f0b324f15a822461"
+    }
+   }
+  }
+ ],
+ "door_open": false,
+ "end": true,
+ "margin_loads": {
+  "H": 4.0,
+  "L": 4.76,
+  "Lp": 5.66,
+  "Lpp": 6.7
+ },
+ "router_version": "0.1.17",
+ "run_id": "step4_chunks_machine1",
+ "step4": {
+  "search4": {
+   "H_r": 4.0,
+   "L_r": 4.76,
+   "pair": {
+    "L": 4.76,
+    "Lp": 5.66,
+    "Lpp": 6.7
+   },
+   "status": "ok",
+   "walk": [
+    [
+     7.92,
+     true
+    ],
+    [
+     6.7,
+     true
+    ],
+    [
+     5.66,
+     true
+    ],
+    [
+     4.76,
+     true
+    ],
+    [
+     4.0,
+     false
+    ]
+   ]
+  }
+ }
+}

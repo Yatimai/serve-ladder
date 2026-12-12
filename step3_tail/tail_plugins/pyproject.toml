@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools==75.8.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "serve-ladder-tail"
+version = "0.1.0"
+description = "serve-ladder step3_tail: vLLM 0.34.0 plugins that record the engine's steps and each finished request"
+requires-python = ">=3.10"
+
+[project.entry-points."vllm.general_plugins"]
+serve_ladder_steps = "serve_ladder_tail.steps:register"
+
+[project.entry-points."vllm.stat_logger_plugins"]
+serve_ladder_finished = "serve_ladder_tail.finished:FinishedLogger"
+
+[tool.setuptools]
+packages = ["serve_ladder_tail"]

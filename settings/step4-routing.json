@@ -1,0 +1,231 @@
+{
+ "chunk_tokens_per_hash_id": 16,
+ "cpu": 32,
+ "five_questions_min_right": 3,
+ "formats": {
+  "nvfp4-chunk1024": [
+   "--kv-cache-dtype",
+   "fp8",
+   "--mamba-ssm-cache-dtype",
+   "float16",
+   "--enable-mamba-cache-stochastic-rounding",
+   "--mamba-cache-philox-rounds",
+   "5",
+   "--max-model-len",
+   "10240",
+   "--reasoning-parser-plugin",
+   "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+   "--reasoning-parser",
+   "super_v3",
+   "--max-num-seqs",
+   "512",
+   "--max-num-batched-tokens",
+   "16384",
+   "--enable-chunked-prefill",
+   "--max-num-scheduled-tokens",
+   "1024"
+  ]
+ },
+ "gpu": "B200:2",
+ "gpu_clocks_ms": 200,
+ "long_min_requests": 4000,
+ "long_min_seconds": 30,
+ "margin_step": 1.19,
+ "memory_mib": 262144,
+ "models": {
+  "nvidia-nvfp4-chunk1024": {
+   "dir": "/models/super-nvidia-nvfp4-ff433f5493e2",
+   "format": "nvfp4-chunk1024",
+   "marker": "REVISION_OK",
+   "marker_md5": "4a596faf16bef564f0d693881e8ceed9",
+   "reasoning_parser_file": "super_v3_reasoning_parser.py",
+   "reasoning_parser_md5": "2e8edbe8823b9d789bb663a5658bfa0a"
+  }
+ },
+ "name": "step4-routing",
+ "router": {
+  "policy": "kv_aware",
+  "version": "0.1.17"
+ },
+ "schedule": [
+  {
+   "kind": "search4",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "margin",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "margin",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "margin",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "margin",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "margin",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "exit",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "exit",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "exit",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "exit",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  },
+  {
+   "kind": "exit",
+   "setup": "nvidia-nvfp4-2x1-chunk1024-kv"
+  }
+ ],
+ "search": {
+  "m_max": 22.4,
+  "m_min": 0.25,
+  "m_start": 2,
+  "max_extra_long": 5,
+  "ratio": 1.4
+ },
+ "search4_loads": {
+  "floor": 4.76,
+  "start": 4.76
+ },
+ "search_seconds": 120,
+ "served_model_name": "super",
+ "server_ready_s": 1200,
+ "setups": {
+  "nvidia-nvfp4-2x1-chunk1024-kv": {
+   "copies": 2,
+   "expected_args_extra": {
+    "max_num_scheduled_tokens": 1024
+   },
+   "model": "nvidia-nvfp4-chunk1024",
+   "remedy": "routing",
+   "tail": "off",
+   "tp": 1
+  }
+ },
+ "slo_ms": {
+  "tpot": 40,
+  "ttft": 450
+ },
+ "start_checks": {
+  "cvt_rs_pattern": "cvt.rs.f16x2.f32",
+  "expected_non_default_args": {
+   "enable_chunked_prefill": true,
+   "enable_mamba_cache_stochastic_rounding": true,
+   "kv_cache_dtype": "fp8",
+   "mamba_cache_philox_rounds": 5,
+   "mamba_ssm_cache_dtype": "float16",
+   "max_model_len": 10240,
+   "max_num_batched_tokens": 16384,
+   "max_num_seqs": 512,
+   "model": "/models/super-nvidia-nvfp4-ff433f5493e2",
+   "model_tag": "/models/super-nvidia-nvfp4-ff433f5493e2",
+   "reasoning_parser": "super_v3",
+   "reasoning_parser_plugin": "/models/super-nvidia-nvfp4-ff433f5493e2/super_v3_reasoning_parser.py",
+   "served_model_name": [
+    "super"
+   ]
+  },
+  "kernels_expected": {
+   "moe": "FLASHINFER_TRTLLM",
+   "nvfp4_gemm": "FlashInferCuteDslNvFp4LinearKernel"
+  }
+ },
+ "texts": {
+  "dir": "/models/texts/text_sets_wildchat1m_7d6490e4",
+  "lines": 5500,
+  "meta": {
+   "file": "meta.json",
+   "md5": "26f8be884a7797b6f0b324f15a822461"
+  },
+  "sets": [
+   {
+    "file": "set_01.jsonl.gz",
+    "md5": "28eb5fdfa1bc07b535861d8474e6aa8d"
+   },
+   {
+    "file": "set_02.jsonl.gz",
+    "md5": "66436b39647fe873eb8e0a6bde6d2cf2"
+   },
+   {
+    "file": "set_03.jsonl.gz",
+    "md5": "3baa692707180518d569ab34664c098c"
+   },
+   {
+    "file": "set_04.jsonl.gz",
+    "md5": "67893c7431ace7e170025a0c4f17ee5d"
+   },
+   {
+    "file": "set_05.jsonl.gz",
+    "md5": "fd995a46720d91a3bc9c2358be2c10d2"
+   },
+   {
+    "file": "set_06.jsonl.gz",
+    "md5": "6ec9b22d99ac6805d3b223ef7f36afda"
+   },
+   {
+    "file": "set_07.jsonl.gz",
+    "md5": "f77160354f81c125c892eef6679fdb61"
+   },
+   {
+    "file": "set_08.jsonl.gz",
+    "md5": "e67cc83cc3bc71f88bcfe9e0368fb065"
+   },
+   {
+    "file": "set_09.jsonl.gz",
+    "md5": "a3c939b2a2bcd3a8c21c098e379bc7b2"
+   },
+   {
+    "file": "set_10.jsonl.gz",
+    "md5": "0eadca54d239730aa2bf7e7ece751cf5"
+   },
+   {
+    "file": "set_11.jsonl.gz",
+    "md5": "aac543aa33f16ff993b4781895d5e5fc"
+   },
+   {
+    "file": "set_12.jsonl.gz",
+    "md5": "7283d063fa8b378470b60a37f830b2a0"
+   },
+   {
+    "file": "set_13.jsonl.gz",
+    "md5": "5598d89dafbe82f52c17229fa00470de"
+   },
+   {
+    "file": "set_14.jsonl.gz",
+    "md5": "7d99147f3c107ecb9d1451d6e72947d9"
+   },
+   {
+    "file": "set_15.jsonl.gz",
+    "md5": "199e0cedb6bebf54a876407cf387e1c4"
+   },
+   {
+    "file": "set_16.jsonl.gz",
+    "md5": "4afb9afc1214a2c3d6a57133983581bc"
+   }
+  ]
+ },
+ "timeout_s": 16500,
+ "trace": "/models/traces/azure_conv_2024_from_median_chunk.jsonl",
+ "trace_md5": "208a9e8372916e695a429ace5d131859",
+ "warmup_level": [
+  4,
+  60
+ ]
+}

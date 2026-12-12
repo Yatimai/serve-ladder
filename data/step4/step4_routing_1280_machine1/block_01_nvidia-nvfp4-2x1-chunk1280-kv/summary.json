@@ -1,0 +1,136 @@
+{
+ "kind": "margin",
+ "setup": "nvidia-nvfp4-2x1-chunk1280-kv",
+ "steps": {
+  "levels": [
+   {
+    "client_on_time": true,
+    "completed": 656,
+    "errors": 0,
+    "holds": null,
+    "kind": "warmup",
+    "lag_ms": {
+     "max": 2.3,
+     "p99": 2.23
+    },
+    "name": "warmup_01_m4",
+    "num_prompts": 656,
+    "over_tpot": 0,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "warmup",
+    "sec_multiplier": 4,
+    "seconds": 60,
+    "text_set": {
+     "file": "set_01.jsonl.gz",
+     "md5": "28eb5fdfa1bc07b535861d8474e6aa8d",
+     "place": 1
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 132.4406359999557,
+     "E": 0,
+     "F_ms": 14.340443000151026,
+     "verdict": null
+    },
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 14.34,
+     "p99": 2.27
+    },
+    "name": "level_02_m2p38",
+    "num_prompts": 4000,
+    "over_tpot": 5,
+    "over_ttft": 17,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4004,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4000
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 2065,
+       "input_tokens": 3680922,
+       "new_prefill_tokens": 3680922
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 1939,
+       "input_tokens": 3594280,
+       "new_prefill_tokens": 3594280
+      }
+     }
+    },
+    "sec_multiplier": 2.38,
+    "seconds": 209,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4008,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 111.62157900025704,
+     "E": 0,
+     "F_ms": 3.1924799997398168,
+     "verdict": null
+    },
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 3.19,
+     "p99": 2.06
+    },
+    "name": "level_03_m2p83",
+    "num_prompts": 4008,
+    "over_tpot": 2,
+    "over_ttft": 10,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4012,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4008
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 2014,
+       "input_tokens": 3634859,
+       "new_prefill_tokens": 3634859
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 1998,
+       "input_tokens": 3655251,
+       "new_prefill_tokens": 3655251
+      }
+     }
+    },
+    "sec_multiplier": 2.83,
+    "seconds": 249,
+    "text_set": {
+     "file": "set_03.jsonl.gz",
+     "md5": "3baa692707180518d569ab34664c098c",
+     "place": 3
+    },
+    "traffic": "texts"
+   }
+  ]
+ },
+ "vllm": [
+  "0.34.0"
+ ]
+}

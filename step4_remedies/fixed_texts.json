@@ -1,0 +1,145 @@
+{
+ "texts": {
+  "P1.winner": [
+   "{setup} sustains {rate} requests/s within the SLO under the early-stopping rule (p99 TTFT <= 450 ms, p99 TPOT <= 40 ms), at ${cost_all} per million tokens, input and output (${cost} per million output tokens)."
+  ],
+  "table.loads": [
+   "| load (m) | requests/s | runs held | runs | over 40 ms per output token | over 450 ms to the first token | machines |"
+  ],
+  "sub_runs.sentence": [
+   "With {n} requests per run{others}, the early-stopping rule allows {allowed} requests over each limit ({share}%), about the {pct}th percentile rather than the 99th{failed}."
+  ],
+  "provenance.versions": [
+   "vLLM {vllm}; vllm-router {router}; trace {trace}; text sets meta {texts}."
+  ],
+  "size.title": [
+   "The mixed steps of {setup_ref} by size, at {rps} requests/s, with the step recorder, on a fast processor (measured). A mixed step reads prompt tokens and holds at least one answer; it counts for the size T when it holds more than T/2 and at most T tokens in all. Idle + busy is a step's time in the words of step 3's tables: the time the GPU waits for the CPU before the step (idle), then the step on the GPU stream (busy)."
+  ],
+  "size.header": [
+   "| size (tokens) | mixed steps | 95th percentile of idle + busy (ms) |"
+  ],
+  "size.scope": [
+   "One run of {requests} requests in one container, at its first server start."
+  ],
+  "S.rule": [
+   "The chunk size of step 4, {S_text} tokens, is read from this table by a rule written before the run: the largest size with at least 30 mixed steps whose 95th percentile of idle + busy stays under 40 ms."
+  ],
+  "S.limit": [
+   "The rule that gives the chunk size looks only at the 40 ms allowed per output token, not at the time to the first token. Smaller chunks spread the reading of a long prompt over more steps: the longest prompt of these runs, {n_long} tokens, takes at least {k_steps} steps at {S_text} tokens per step. The requests over 450 ms to the first token are counted in every run, and the figures of {setup} are those of chunks of {S_text} tokens, not of smaller chunks in general."
+  ],
+  "AB.title": [
+   "The longest gaps between two tokens of the 1% slowest requests by time per output token, at {rps} requests/s, with the step recorder, on fast processors: step 2's setup and the smaller chunks, both run in step 4, each in its own container (measured; one run each)",
+   "The longest gaps between two tokens of the 1% slowest requests by time per output token, at {rps} requests/s, with the step recorder, on a fast processor: {setup_rec}, run in step 4 (measured; one run)"
+  ],
+  "AB.header": [
+   "| setup | requests in the list | longest gaps on a step that also read another request's prompt | share of the longest gaps' time spent on the GPU stream, in each gap's own step |"
+  ],
+  "clock.levels": [
+   "{setup_rec}, with the step recorder, at {rps} requests/s: {k40} requests over 40 ms per output token, {k450} over 450 ms to the first token (one run; it is not part of any limit)."
+  ],
+  "AB.first": [
+   "The two runs are in two containers: the run of step 2's setup follows its container's first server start, the run of the smaller chunks a restart of its own; what a first start changes in these numbers was not measured."
+  ],
+  "AB.none": [
+   "With the step recorder, over the {steps} engine steps of the smaller chunks' block, none read more than {S_text} prompt tokens (the most: {max_read})."
+  ],
+  "AB.more": [
+   "In these two runs, in the same order: longest gaps of the list over 40 ms on such a step, {g40_ref} and {g40}; 95th percentile of idle + busy of all the mixed steps, whatever their size, {p95_mixed_ref} ms over {n_mixed_ref} steps and {p95_mixed} ms over {n_mixed} steps.",
+   "In this run: longest gaps of the list over 40 ms on such a step, {g40}; 95th percentile of idle + busy of all the mixed steps, whatever their size, {p95_mixed} ms over {n_mixed} steps.",
+   "A mixed step reads prompt tokens and holds at least one answer. Idle + busy is a step's time in the words of step 3's tables: the time the GPU waits for the CPU before the step (idle), then the step on the GPU stream (busy)."
+  ],
+  "cpu.line": [
+   "Processors (cpu_fingerprint_s, in seconds): {run_id} {fp}, ... ."
+  ],
+  "freeze.rule": [
+   "A run is called frozen when its trace reads as a pause of the rented machine under the programs, not as a stop of the engine alone; it is then run again once, with the same texts; both attempts are reported, and the second one counts. The rule, written before the runs: one answer stays silent at least 300 ms between two of its tokens (the wait for the first token is not counted) and, in the same run, another program is late too: the API server (an answer receives at least 8 more tokens than stream messages) or the client (a request is sent at least 15 ms behind the trace's schedule). Such a silence without either sign is read as a stop of the engine alone, not as a freeze of the machine: the run counts."
+  ],
+  "freeze.level": [
+   "{setup}, {block}, at {rate} requests/s: the first attempt was frozen (longest silence between two tokens: {c_ms} ms; answers that caught up: {e}; largest lag of a send behind schedule: {f_ms} ms) and does not count; the run was run again with the same texts, and the second attempt counts."
+  ],
+  "freeze.unreadable": [
+   "{setup}, {block}, at {rate} requests/s: the freeze rule could not read the first attempt, which does not count; the run was run again with the same texts, and the second attempt counts."
+  ],
+  "freeze.engine": [
+   "{setup}, {block}, at {rate} requests/s: one answer stayed silent {c_ms} ms between two of its tokens, without either sign of another late program; by the rule this is not a freeze of the machine, and the run counts."
+  ],
+  "freeze.two": [
+   "{n} runs of this machine were frozen and run again."
+  ],
+  "freeze.count": [
+   "In the published runs of step 4, this rule saw {n_frozen} frozen runs; each was run again once.",
+   "In the published runs of step 4, this rule saw 1 frozen run; it was run again once.",
+   "In the published runs of step 4, this rule saw no frozen run."
+  ],
+  "first_start.sentence": [
+   "A first server start beside restarts: on step 2's machine 1, at {rps} requests/s, the mean time per output token was {t1} ms at the first server start, {t2} ms at the second and {t_lo} to {t_hi} ms at the four later ones (the run of the first start was sent another text set, at another place in the server start); the requests over 40 ms per output token were {k1}, {k2} and {k_lo} to {k_hi}."
+  ],
+  "remedy.load": [
+   "{setup}, on one machine, held {rate} requests/s within the SLO under the early-stopping rule: the highest rate it held in all its runs, below every rate at which one of its runs failed. By the same rule, step 2's machine 1 (nvidia-nvfp4-2x1, without a remedy) held {rate_ref} requests/s."
+  ],
+  "remedy.load.at_least": [
+   "{setup}, on one machine, held at least {rate} requests/s within the SLO under the early-stopping rule: none of its runs failed, and this is the highest rate it was given. By the same rule, step 2's machine 1 (nvidia-nvfp4-2x1, without a remedy) held {rate_ref} requests/s."
+  ],
+  "tables.titles": [
+   "{setup}: its margin runs, by load",
+   "{setup}: every run that counts in its figure",
+   "{setup}: its search, one run at each rate"
+  ],
+  "runs.header": [
+   "| machine | block | load (m) | requests/s | held | over 40 ms per output token | over 450 ms to the first token | server start | client send lag, p99 and max (ms) | notes |"
+  ],
+  "runs.marks": [
+   "run again: the first attempt was frozen",
+   "run again: the freeze rule could not read the first attempt",
+   "run again: the client was late on the first attempt",
+   "run again: the split's guard failed on the first attempt",
+   "after a run that was run again in the same server start",
+   "used to choose this setup"
+  ],
+  "side.title": [
+   "{setup} beside step 2's machine 1 (nvidia-nvfp4-2x1, without a remedy): the requests over each limit, run by run, where both were sent the same inputs (same trace, text set, place in the server start, load, number of requests and lengths)"
+  ],
+  "side.header": [
+   "| runs | load (m) | requests/s | {setup}: over 40 ms per output token | {setup}: over 450 ms to the first token | step 2's machine 1: over 40 ms per output token | step 2's machine 1: over 450 ms to the first token |"
+  ],
+  "side.rows": [
+   "margin",
+   "margin, machine 2",
+   "search"
+  ],
+  "side.refusal": [
+   "The runs of {setup} at {rate} requests/s and those of step 2's machine 1 were not sent the same inputs ({diff}): their numbers are not put side by side.",
+   "These two runs were not sent the same inputs ({diff}): their numbers are not put side by side.",
+   "trace",
+   "text set",
+   "place in the server start",
+   "load",
+   "requests",
+   "lengths"
+  ],
+  "slow": [
+   "A request is slow when it is over 450 ms to the first token or over 40 ms per output token; each request is counted once."
+  ],
+  "ranking.result": [
+   "{setup} is the winner: it held the highest rate on its one machine, {rate} requests/s.",
+   "{setup} is the winner: on its one machine it held {rate} requests/s, the rate of step 2's machine 1, with fewer slow requests per run ({counts} against {counts_ref}).",
+   "{setup} is the winner: at {rate} requests/s, also the rate of {others}, it had fewer slow requests per run ({counts} against {counts_o}).",
+   "{setup} is the winner: at {rate} requests/s, also the rate of {others}, the test showed no difference in slow requests, and it is the simplest."
+  ],
+  "margin.winner": [
+   "At {rate} requests/s, {setup} held the SLO in all {n} runs on two machines (requests over 40 ms per output token: {tpot}; over 450 ms to the first token: {ttft}; {allowed} allowed for each); one step heavier, at {rate_h} requests/s, in {k_h} of {n_h}."
+  ],
+  "margin.winner.short": [
+   "At {rate} requests/s, {setup} held the SLO in all {n} runs on two machines (requests over 40 ms per output token: {tpot}; over 450 ms to the first token: {ttft}; {allowed} allowed for each)."
+  ],
+  "margin.winner.search": [
+   "One step heavier, at {rate_h} requests/s, {setup} failed in the search of its first machine (one run)."
+  ],
+  "beside.winner": [
+   "Beside it, step 2's published figure, without a remedy: nvidia-nvfp4-2x1 sustains {rate_2} requests/s, at ${cost_all_2} per million tokens, input and output (${cost_2} per million output tokens), over two machines; step 2's machine 1 alone, by the same rule: {rate_ref} requests/s."
+  ],
+  "winner.first_block": [
+   "On the second machine, the first block follows the container's first server start; the others follow restarts."
+  ]
+ }
+}

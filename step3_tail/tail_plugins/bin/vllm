@@ -1,0 +1,10 @@
+#!/bin/sh
+# serve-ladder step3_tail: run `vllm` under nsys for the copy on GPU 0 when SERVE_LADDER_NSYS_OUT is set, else plainly.
+REAL=$(PATH=$(printf '%s' "$PATH" | sed 's#^/opt/serve-ladder-tail/bin:##') command -v vllm)
+if [ -n "$SERVE_LADDER_NSYS_OUT" ] && [ "$CUDA_VISIBLE_DEVICES" = "0" ]; then
+  export VLLM_WORKER_MULTIPROC_METHOD=spawn
+  exec nsys profile --trace=cuda-sw,nvtx --cuda-graph-trace=node --sample=none --cpuctxsw=none \
+    --trace-fork-before-exec=true --capture-range=cudaProfilerApi --capture-range-end=stop \
+    --flush-on-cudaprofilerstop=false --force-overwrite=true -o "$SERVE_LADDER_NSYS_OUT" "$REAL" "$@"
+fi
+exec "$REAL" "$@"

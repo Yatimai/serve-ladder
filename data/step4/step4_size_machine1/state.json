@@ -1,0 +1,42 @@
+{
+ "block_levels": {
+  "0": {
+   "inquiry": [
+    {
+     "holds": true,
+     "m": 7.92,
+     "name": "level_02_m7p92",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 9.42,
+     "name": "level_03_m9p42",
+     "traffic": "texts"
+    }
+   ]
+  }
+ },
+ "blocks_done": [
+  0
+ ],
+ "blocks_skipped": {},
+ "containers": [
+  {
+   "cpu_fingerprint_s": 0.158,
+   "gpus": [
+    "0, GPU-cc1a8ea8-5cf8-c276-709f-b7f4a73a3676, NVIDIA B200, 00000000:84:00.0, 1965, 183359",
+    "1, GPU-36fe4f2c-8262-6ceb-d166-8b82008caa5b, NVIDIA B200, 00000000:F3:00.0, 1965, 183359"
+   ],
+   "inputs": {
+    "texts": {
+     "meta.json": "26f8be884a7797b6f0b324f15a822461"
+    }
+   }
+  }
+ ],
+ "door_open": false,
+ "end": true,
+ "router_version": "0.1.17",
+ "run_id": "step4_size_machine1"
+}

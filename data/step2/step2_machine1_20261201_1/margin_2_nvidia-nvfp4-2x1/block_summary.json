@@ -1,0 +1,51 @@
+{
+ "block": "margin 2",
+ "levels": [
+  {
+   "C1": true,
+   "C2": true,
+   "client_on_time": true,
+   "errors": 0,
+   "kind": "long",
+   "name": "level_02_m7p92",
+   "num_prompts": 4005,
+   "rc": 0,
+   "role": "margin",
+   "sec_multiplier": 7.92,
+   "seconds": 696,
+   "text_set": {
+    "file": "set_02.jsonl.gz",
+    "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+    "place": 2
+   },
+   "traffic": "texts"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "client_on_time": true,
+   "errors": 0,
+   "kind": "long",
+   "name": "level_03_m9p42",
+   "num_prompts": 4000,
+   "rc": 0,
+   "role": "margin",
+   "sec_multiplier": 9.42,
+   "seconds": 827,
+   "text_set": {
+    "file": "set_03.jsonl.gz",
+    "md5": "3baa692707180518d569ab34664c098c",
+    "place": 3
+   },
+   "traffic": "texts"
+  }
+ ],
+ "setup": "nvidia-nvfp4-2x1",
+ "step_budgets": [
+  16384,
+  16384
+ ],
+ "vllm": [
+  "0.34.0"
+ ]
+}

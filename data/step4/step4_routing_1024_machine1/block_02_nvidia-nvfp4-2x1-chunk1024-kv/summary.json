@@ -1,0 +1,136 @@
+{
+ "kind": "margin",
+ "setup": "nvidia-nvfp4-2x1-chunk1024-kv",
+ "steps": {
+  "levels": [
+   {
+    "client_on_time": true,
+    "completed": 656,
+    "errors": 0,
+    "holds": null,
+    "kind": "warmup",
+    "lag_ms": {
+     "max": 2.71,
+     "p99": 2.0
+    },
+    "name": "warmup_01_m4",
+    "num_prompts": 656,
+    "over_tpot": 0,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "warmup",
+    "sec_multiplier": 4,
+    "seconds": 60,
+    "text_set": {
+     "file": "set_01.jsonl.gz",
+     "md5": "28eb5fdfa1bc07b535861d8474e6aa8d",
+     "place": 1
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4008,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 135.37666899992473,
+     "E": 0,
+     "F_ms": 3.0228010001565053,
+     "verdict": null
+    },
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 3.02,
+     "p99": 2.04
+    },
+    "name": "level_02_m2p83",
+    "num_prompts": 4008,
+    "over_tpot": 1,
+    "over_ttft": 17,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4012,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4008
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 2033,
+       "input_tokens": 3643998,
+       "new_prefill_tokens": 3643998
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 1979,
+       "input_tokens": 3646112,
+       "new_prefill_tokens": 3646112
+      }
+     }
+    },
+    "sec_multiplier": 2.83,
+    "seconds": 249,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "freeze": {
+     "C_ms": 130.06167200001073,
+     "E": 0,
+     "F_ms": 2.7186840000865686,
+     "verdict": null
+    },
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 2.72,
+     "p99": 1.94
+    },
+    "name": "level_03_m3p36",
+    "num_prompts": 4000,
+    "over_tpot": 1,
+    "over_ttft": 10,
+    "rc": 0,
+    "role": "margin",
+    "router_kv": {
+     "decisions": 4004,
+     "outcomes": {
+      "missing_tokens": 4,
+      "unverified_identity": 4000
+     },
+     "workers": {
+      "http://127.0.0.1:8001": {
+       "decisions": 1999,
+       "input_tokens": 3682216,
+       "new_prefill_tokens": 3682216
+      },
+      "http://127.0.0.1:8002": {
+       "decisions": 2005,
+       "input_tokens": 3592986,
+       "new_prefill_tokens": 3592986
+      }
+     }
+    },
+    "sec_multiplier": 3.36,
+    "seconds": 295,
+    "text_set": {
+     "file": "set_03.jsonl.gz",
+     "md5": "3baa692707180518d569ab34664c098c",
+     "place": 3
+    },
+    "traffic": "texts"
+   }
+  ]
+ },
+ "vllm": [
+  "0.34.0"
+ ]
+}

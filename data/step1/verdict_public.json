@@ -1,0 +1,206 @@
+{
+ "actions": [],
+ "checks": {
+  "answers_complete": {
+   "ok": true,
+   "per_seed": {
+    "gpqa": {
+     "0": 198,
+     "1": 198,
+     "2": 198,
+     "3": 198,
+     "4": 198,
+     "5": 198,
+     "6": 198,
+     "7": 198
+    },
+    "ifbench": {
+     "0": 294,
+     "1": 294,
+     "2": 294,
+     "3": 294,
+     "4": 294,
+     "5": 294,
+     "6": 294,
+     "7": 294
+    },
+    "mmlu_pro": {
+     "0": 12032
+    },
+    "mmlu_pro_seed1": {
+     "1": 2000
+    }
+   }
+  },
+  "datasets": {
+   "ok": true,
+   "problems": []
+  },
+  "no_error": {
+   "ok": true,
+   "per_launch": {
+    "gpqa": {
+     "answers_in_error": 0,
+     "cut_at_limit": 33,
+     "grader_exceptions": 0,
+     "log_error_lines": 0,
+     "log_retry_lines": 0,
+     "rc": 0
+    },
+    "ifbench": {
+     "answers_in_error": 0,
+     "cut_at_limit": 17,
+     "grader_exceptions": 0,
+     "log_error_lines": 0,
+     "log_retry_lines": 0,
+     "rc": 0
+    },
+    "mmlu_pro": {
+     "answers_in_error": 0,
+     "cut_at_limit": 75,
+     "grader_exceptions": 0,
+     "log_error_lines": 0,
+     "log_retry_lines": 0,
+     "rc": 0
+    },
+    "mmlu_pro_seed1": {
+     "answers_in_error": 0,
+     "cut_at_limit": 15,
+     "grader_exceptions": 0,
+     "log_error_lines": 0,
+     "log_retry_lines": 0,
+     "rc": 0
+    }
+   }
+  },
+  "second_sample_exists": {
+   "input_used": true,
+   "ok": true
+  },
+  "server": {
+   "cvt_rs_files": 12,
+   "missing_or_different": [],
+   "non_default_args_found": true,
+   "ok": true,
+   "unexpected": []
+  },
+  "tool_scores_found_again": {
+   "ok": true,
+   "tolerance_points": 0.001
+  }
+ },
+ "failed_checks": [],
+ "ifbench": {
+  "e_loose": 0.6454028016028024,
+  "e_strict": 0.6375526079566388,
+  "guard": {
+   "action": null,
+   "both_below": false,
+   "loose_below_by": 1.0636054421768648,
+   "loose_far_below": false,
+   "strict_below_by": 10.289795918367346,
+   "width_loose": 1.8254747904405502,
+   "width_strict": 1.803271089797231
+  },
+  "loose": 72.23639455782313,
+  "near_loose": true,
+  "near_strict": false,
+  "nvidia": 73.3,
+  "observation": {
+   "far": "strict",
+   "gap": 10.289795918367346,
+   "near": "loose",
+   "width": 1.8254747904405502
+  },
+  "observation_withheld": null,
+  "strict": 63.01020408163265,
+  "verdict": null,
+  "width_loose": 1.8254747904405502,
+  "width_strict": 1.803271089797231
+ },
+ "limit_samples": null,
+ "mean_requests_running": 396.0,
+ "next_step": "both judged tests reproduced: steps 2 to 4 serve this installation",
+ "pass": "measure",
+ "phrases": {
+  "gpqa": "GPQA Diamond: NVIDIA 79.42, ours 79.67 (standard error 0.62; the evaluation tool's own estimate, from the spread of its 8 runs: 0.76), difference +0.25, allowed \u00b11.77: reproduced.",
+  "ifbench": "IFBench gets no verdict: NVIDIA's card gives 73.30 for \"IFBench (prompt)\" without saying whether this is the strict or the loose prompt-level score. Ours: strict 63.01 (standard error 0.64), loose 72.24 (standard error 0.65).",
+  "ifbench_observation": "Observation, not a verdict: our loose score lies within 1.83 points of NVIDIA's 73.30 (two standard errors of the difference, the width used for the two judged benchmarks) and our strict score does not. This fits NVIDIA reporting the loose score; it would also fit the strict score if our setup scored about 10.29 points below NVIDIA's on IFBench alone, which our two judged benchmarks would not show. We cannot tell which, so this is not counted as a reproduction.",
+  "livecodebench": "We left out LiveCodeBench, also on NVIDIA's card: it grades the generated programs under a time limit, so its score also depends on the speed of the machine that runs them, and a gap would not tell our serving from our grading machine; it would also have made up more than a third of the tokens to generate. We thereby lose our only coding benchmark and some of our longest answers.",
+  "main": "With NVIDIA's own evaluation tool and settings (NeMo Evaluator, nemo-skills container 26.03), our serving setup (vLLM 0.34.0 on one B200) reproduces NVIDIA's published scores for NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4 on 2 of 2 benchmarks (MMLU-Pro, GPQA Diamond without tools). A score counts as reproduced when it differs from NVIDIA's score by less than two standard errors of the difference, sampling noise counted on both sides. All differences, allowed ranges and widths are computed before rounding. IFBench, measured in the same run, is reported below without a verdict.",
+  "mmlu_pro": "MMLU-Pro: NVIDIA 83.33, ours 83.65 (standard error 0.17, estimated from a second sample on 2,000 random questions), difference +0.32, allowed \u00b10.48: reproduced.",
+  "scope": "NVIDIA's public evaluation config targets NVIDIA's hosted endpoint; for self-hosting this NVFP4 it suggests vLLM 0.15.1 on four GPUs, with stochastic-rounding variables that public vLLM 0.15.1 does not read. NVIDIA does not say which setup produced the model card's scores. The config sends one request at a time per repeat (eight at once for the 8-repeat benchmarks, one for MMLU-Pro), one benchmark after another. We serve on one B200 with vLLM 0.34.0, prefix caching and chunked prefill on, about 396 requests running at once on average (server counters), the three benchmarks together. MMLU-Pro has one answer per question, the two others eight. IFBench uses the 294-prompt file of commit c6767a19, the one in NVIDIA's container (the benchmark has had 300 prompts since April 2026)."
+ },
+ "reading_errors": [],
+ "reproduced_count": 2,
+ "scores": {
+  "gpqa": {
+   "agrees_with_tool": true,
+   "e": 0.62496811468508,
+   "ours": 79.67171717171718,
+   "questions": 198,
+   "results_yml_exists": true,
+   "tool_metrics_json": 79.67171717171718,
+   "tool_results_yml": 79.67171717171718,
+   "tool_std_err_across_runs": 0.7620717956088602
+  },
+  "ifbench_loose": {
+   "agrees_with_tool": true,
+   "e": 0.6454028016028024,
+   "ours": 72.23639455782313,
+   "questions": 294,
+   "results_yml_exists": true,
+   "tool_metrics_json": 72.23639455782312,
+   "tool_results_yml": 72.23639455782312
+  },
+  "ifbench_strict": {
+   "agrees_with_tool": true,
+   "e": 0.6375526079566388,
+   "ours": 63.01020408163265,
+   "questions": 294,
+   "results_yml_exists": true,
+   "tool_metrics_json": 63.01020408163265,
+   "tool_results_yml": 63.01020408163265
+  },
+  "mmlu_pro": {
+   "agrees_with_tool": true,
+   "e": 0.169332623064909,
+   "ours": 83.65192819148936,
+   "results_yml_exists": true,
+   "second_sample": {
+    "aligned": true,
+    "answers": 2000,
+    "common_questions": 2000,
+    "disagreements": 138
+   },
+   "tool_metrics_json": 83.65192819148936,
+   "tool_results_yml": 83.65192819148936
+  }
+ },
+ "tests": {
+  "gpqa": {
+   "allowed": 1.767676767676768,
+   "d": 0.2517171717171749,
+   "e": 0.62496811468508,
+   "e_diff": 0.883838383838384,
+   "net_loss": false,
+   "nvidia": 79.42,
+   "ours": 79.67171717171718,
+   "reproduced": true,
+   "verdict": "reproduced"
+  },
+  "mmlu_pro": {
+   "allowed": 0.478944984181211,
+   "d": 0.3219281914893628,
+   "e": 0.169332623064909,
+   "e_diff": 0.2394724920906055,
+   "net_loss": false,
+   "nvidia": 83.33,
+   "ours": 83.65192819148936,
+   "reproduced": true,
+   "verdict": "reproduced"
+  }
+ },
+ "trial": false,
+ "valid": true
+}

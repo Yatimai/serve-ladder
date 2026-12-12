@@ -1,0 +1,22 @@
+{
+ "kind": "fixed",
+ "setup": "nvidia-nvfp4-2x1-tail-nsys",
+ "steps": {
+  "levels": [
+   {
+    "kind": "fixed",
+    "name": "level_02_m7p92",
+    "num_prompts": 1000,
+    "role": "fixed",
+    "sec_multiplier": 7.92,
+    "seconds": null,
+    "traffic": "texts"
+   }
+  ]
+ },
+ "tail": {
+  "versions": {
+   "vllm": "0.34.0"
+  }
+ }
+}

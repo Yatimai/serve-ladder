@@ -1,0 +1,10 @@
+(APIServer pid=716) INFO 11-20 18:32:31 [startup.py:96] non-default args: {'model_tag': '/models/super-nvidia-nvfp4-ff433f5493e2', 'port': 8001, 'model': '/models/super-nvidia-nvfp4-ff433f5493e2', 'max_model_len': 10240, 'served_model_name': ['super'], 'kv_cache_dtype': 'fp8', 'mamba_ssm_cache_dtype': 'float16', 'max_num_batched_tokens': 16384, 'max_num_seqs': 512, 'enable_chunked_prefill': True}
+(EngineCore pid=758) INFO 11-20 18:32:48 [__init__.py:818] Selected FlashInferFP8ScaledMMLinearKernel for MergedColumnParallelLinear
+(EngineCore pid=758) INFO 11-20 18:32:48 [__init__.py:818] Selected FlashInferFP8ScaledMMLinearKernel for RowParallelLinear
+(EngineCore pid=758) INFO 11-20 18:32:48 [__init__.py:818] Selected FlashInferFP8ScaledMMLinearKernel for ColumnParallelLinear
+(EngineCore pid=758) INFO 11-20 18:32:48 [__init__.py:1305] Using FlashInferCuteDslNvFp4LinearKernel for NVFP4 GEMM
+(EngineCore pid=758) INFO 11-20 18:32:48 [__init__.py:818] Selected FlashInferFP8ScaledMMLinearKernel for ReplicatedLinear
+(EngineCore pid=758) INFO 11-20 18:32:49 [nvfp4.py:304] Using FLASHINFER_TRTLLM NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTEDSL_BATCHED', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'HUMMING', 'EMULATION'].
+(EngineCore pid=758) INFO 11-20 18:32:49 [cuda.py:549] Using FLASHINFER attention backend out of potential backends: ['FLASHINFER', 'FLASH_ATTN', 'TRITON_ATTN'].
+(EngineCore pid=758) INFO 11-20 18:36:21 [kv_cache_utils.py:1168] GPU KV cache size: 3,357,582 tokens, Maximum concurrency for 10,240 tokens per request: 327.89x
+(EngineCore pid=758) INFO 11-20 18:36:21 [extensible_kv_cache.py:536] Extended KV cache to 5902 blocks (95.11 GiB).

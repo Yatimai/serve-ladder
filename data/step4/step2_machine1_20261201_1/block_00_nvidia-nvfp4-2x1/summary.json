@@ -1,0 +1,236 @@
+{
+ "kind": "search",
+ "setup": "nvidia-nvfp4-2x1",
+ "steps": {
+  "levels": [
+   {
+    "client_on_time": true,
+    "completed": 656,
+    "errors": 0,
+    "holds": null,
+    "kind": "fingerprint",
+    "lag_ms": {
+     "max": 2.12,
+     "p99": 1.84
+    },
+    "name": "fingerprint_01_m4",
+    "num_prompts": 656,
+    "over_tpot": 8,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "warmup",
+    "sec_multiplier": 4,
+    "seconds": 60,
+    "text_set": {
+     "file": "set_01.jsonl.gz",
+     "md5": "28eb5fdfa1bc07b535861d8474e6aa8d",
+     "place": 1
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 2766,
+    "errors": 0,
+    "holds": false,
+    "kind": "search",
+    "lag_ms": {
+     "max": 2.77,
+     "p99": 1.99
+    },
+    "name": "level_02_m2",
+    "num_prompts": 2766,
+    "over_tpot": 96,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 2,
+    "seconds": 120,
+    "text_set": {
+     "file": "set_02.jsonl.gz",
+     "md5": "66436b39647fe873eb8e0a6bde6d2cf2",
+     "place": 2
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 1339,
+    "errors": 0,
+    "holds": false,
+    "kind": "search",
+    "lag_ms": {
+     "max": 3.05,
+     "p99": 1.94
+    },
+    "name": "level_03_m4",
+    "num_prompts": 1339,
+    "over_tpot": 17,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 4,
+    "seconds": 120,
+    "text_set": {
+     "file": "set_03.jsonl.gz",
+     "md5": "3baa692707180518d569ab34664c098c",
+     "place": 3
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 656,
+    "errors": 0,
+    "holds": true,
+    "kind": "search",
+    "lag_ms": {
+     "max": 2.01,
+     "p99": 1.87
+    },
+    "name": "level_04_m8",
+    "num_prompts": 656,
+    "over_tpot": 3,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 8,
+    "seconds": 120,
+    "text_set": {
+     "file": "set_04.jsonl.gz",
+     "md5": "67893c7431ace7e170025a0c4f17ee5d",
+     "place": 4
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 923,
+    "errors": 0,
+    "holds": true,
+    "kind": "search",
+    "lag_ms": {
+     "max": 2.64,
+     "p99": 1.82
+    },
+    "name": "level_05_m5p66",
+    "num_prompts": 923,
+    "over_tpot": 4,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 5.66,
+    "seconds": 120,
+    "text_set": {
+     "file": "set_05.jsonl.gz",
+     "md5": "fd995a46720d91a3bc9c2358be2c10d2",
+     "place": 5
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 1107,
+    "errors": 0,
+    "holds": false,
+    "kind": "search",
+    "lag_ms": {
+     "max": 2.87,
+     "p99": 1.92
+    },
+    "name": "level_06_m4p76",
+    "num_prompts": 1107,
+    "over_tpot": 10,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 4.76,
+    "seconds": 120,
+    "text_set": {
+     "file": "set_06.jsonl.gz",
+     "md5": "6ec9b22d99ac6805d3b223ef7f36afda",
+     "place": 6
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "holds": false,
+    "kind": "long",
+    "lag_ms": {
+     "max": 3.2,
+     "p99": 1.93
+    },
+    "name": "level_07_m5p66",
+    "num_prompts": 4000,
+    "over_tpot": 33,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 5.66,
+    "seconds": 497,
+    "text_set": {
+     "file": "set_07.jsonl.gz",
+     "md5": "f77160354f81c125c892eef6679fdb61",
+     "place": 7
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4000,
+    "errors": 0,
+    "holds": false,
+    "kind": "long",
+    "lag_ms": {
+     "max": 2.83,
+     "p99": 1.91
+    },
+    "name": "level_08_m4p76",
+    "num_prompts": 4000,
+    "over_tpot": 46,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 4.76,
+    "seconds": 418,
+    "text_set": {
+     "file": "set_08.jsonl.gz",
+     "md5": "e67cc83cc3bc71f88bcfe9e0368fb065",
+     "place": 8
+    },
+    "traffic": "texts"
+   },
+   {
+    "client_on_time": true,
+    "completed": 4005,
+    "errors": 0,
+    "holds": true,
+    "kind": "long",
+    "lag_ms": {
+     "max": 3.01,
+     "p99": 1.95
+    },
+    "name": "level_09_m7p92",
+    "num_prompts": 4005,
+    "over_tpot": 21,
+    "over_ttft": 0,
+    "rc": 0,
+    "role": "search",
+    "sec_multiplier": 7.92,
+    "seconds": 696,
+    "text_set": {
+     "file": "set_09.jsonl.gz",
+     "md5": "a3c939b2a2bcd3a8c21c098e379bc7b2",
+     "place": 9
+    },
+    "traffic": "texts"
+   }
+  ]
+ },
+ "vllm": [
+  "0.34.0"
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "levels": [
+  {
+   "C1": true,
+   "C2": true,
+   "name": "fingerprint_01_m4"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_02_m2"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_03_m4"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_04_m8"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_05_m5p66"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_06_m4p76"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_07_m5p66"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_08_m4p76"
+  },
+  {
+   "C1": true,
+   "C2": true,
+   "name": "level_09_m7p92"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "block_levels": {
+  "0": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.38,
+     "name": "level_02_m2p38",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_03_m2p83",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "1": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.38,
+     "name": "level_02_m2p38",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_03_m2p83",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "2": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.38,
+     "name": "level_02_m2p38",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_03_m2p83",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "3": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.38,
+     "name": "level_02_m2p38",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_03_m2p83",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "4": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.38,
+     "name": "level_02_m2p38",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_03_m2p83",
+     "traffic": "texts"
+    }
+   ]
+  }
+ },
+ "blocks_done": [
+  0,
+  1,
+  2,
+  3,
+  4
+ ],
+ "blocks_skipped": {
+  "5": "the exit door is closed: no run failed at Lp",
+  "6": "the exit door is closed: no run failed at Lp",
+  "7": "the exit door is closed: no run failed at Lp",
+  "8": "the exit door is closed: no run failed at Lp",
+  "9": "the exit door is closed: no run failed at Lp"
+ },
+ "containers": [
+  {
+   "cpu_fingerprint_s": 0.162,
+   "gpus": [
+    "0, GPU-ff76a108-19d5-1d35-9777-2c08f1870608, NVIDIA B200, 00000000:13:00.0, 1965, 183359",
+    "1, GPU-65e94b98-4476-652e-e900-73aa675f6e3d, NVIDIA B200, 00000000:73:00.0, 1965, 183359"
+   ],
+   "inputs": {
+    "texts": {
+     "meta.json": "26f8be884a7797b6f0b324f15a822461"
+    }
+   }
+  }
+ ],
+ "door_open": false,
+ "end": true,
+ "price_per_s": 0.0051658,
+ "router_version": "0.1.17",
+ "run_id": "step4_routing_1280_machine2"
+}

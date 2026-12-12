@@ -1,0 +1,191 @@
+{
+ "block_levels": {
+  "0": {
+   "search": [
+    {
+     "holds": true,
+     "m": 4.76,
+     "name": "level_02_m4p76",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 4.0,
+     "name": "level_03_m4",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 3.36,
+     "name": "level_04_m3p36",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_05_m2p83",
+     "traffic": "texts"
+    },
+    {
+     "holds": false,
+     "m": 2.38,
+     "name": "level_06_m2p38",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "1": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_02_m2p83",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 3.36,
+     "name": "level_03_m3p36",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "2": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_02_m2p83",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 3.36,
+     "name": "level_03_m3p36",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "3": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_02_m2p83",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 3.36,
+     "name": "level_03_m3p36",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "4": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_02_m2p83",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 3.36,
+     "name": "level_03_m3p36",
+     "traffic": "texts"
+    }
+   ]
+  },
+  "5": {
+   "margin": [
+    {
+     "holds": true,
+     "m": 2.83,
+     "name": "level_02_m2p83",
+     "traffic": "texts"
+    },
+    {
+     "holds": true,
+     "m": 3.36,
+     "name": "level_03_m3p36",
+     "traffic": "texts"
+    }
+   ]
+  }
+ },
+ "blocks_done": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "blocks_skipped": {
+  "10": "the exit door is closed: no run failed at Lp",
+  "6": "the exit door is closed: no run failed at Lp",
+  "7": "the exit door is closed: no run failed at Lp",
+  "8": "the exit door is closed: no run failed at Lp",
+  "9": "the exit door is closed: no run failed at Lp"
+ },
+ "containers": [
+  {
+   "cpu_fingerprint_s": 0.16,
+   "gpus": [
+    "0, GPU-3137bc64-113f-30d5-3321-d9c2747c27f4, NVIDIA B200, 00000000:84:00.0, 1965, 183359",
+    "1, GPU-ede2bbca-efff-d0b2-8c3f-c8005360e39c, NVIDIA B200, 00000000:94:00.0, 1965, 183359"
+   ],
+   "inputs": {
+    "texts": {
+     "meta.json": "26f8be884a7797b6f0b324f15a822461"
+    }
+   }
+  }
+ ],
+ "door_open": false,
+ "end": true,
+ "margin_loads": {
+  "H": 2.38,
+  "L": 2.83,
+  "Lp": 3.36,
+  "Lpp": 4.0
+ },
+ "router_version": "0.1.17",
+ "run_id": "step4_routing_1024_machine1",
+ "step4": {
+  "search4": {
+   "H_r": 2.38,
+   "L_r": 2.83,
+   "pair": {
+    "L": 2.83,
+    "Lp": 3.36,
+    "Lpp": 4.0
+   },
+   "status": "ok",
+   "walk": [
+    [
+     4.76,
+     true
+    ],
+    [
+     4.0,
+     true
+    ],
+    [
+     3.36,
+     true
+    ],
+    [
+     2.83,
+     true
+    ],
+    [
+     2.38,
+     false
+    ]
+   ]
+  }
+ }
+}
